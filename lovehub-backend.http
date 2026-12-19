@@ -1,0 +1,11 @@
+@lovehub_backend_HostAddress = http://localhost:5056
+
+GET {{lovehub_backend_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{lovehub_backend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
