@@ -17,44 +17,23 @@ public class AuthController : ControllerBase
         _authService = authService;
     }
 
-
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
         var result = await _authService.loginAsync(request.email, request.password);
 
-        return Ok(ApiResponse<object>.Ok(new
-        {
-            access_token = ""
-        },
-
-
-            "login successfull"));
+        return Ok(ApiResponse<object>.Ok(new { access_token = "" }, "login successfull"));
     }
 
     [HttpPost("register")]
     public async Task<IActionResult> Register()
     {
-        return Ok(new
-        {
-            Version = "v1",
-            Data = new
-            {
-                register = "register"
-            }
-        });
+        return Ok(new { Version = "v1", Data = new { register = "register" } });
     }
 
     [HttpPost("forgot-password")]
     public async Task<IActionResult> ForgotPassword()
     {
-        return Ok(new
-        {
-            version = "v1",
-            data = new
-            {
-                register = "forgot-password"
-            }
-        });
+        return Ok(new { version = "v1", data = new { register = "forgot-password" } });
     }
 }

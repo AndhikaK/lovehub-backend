@@ -11,16 +11,10 @@ public class ApiResponse<T>
 
     public static ApiResponse<T> Ok()
     {
-        return new ApiResponse<T>
-        {
-            success = true,
-            data = default,
-        };
+        return new ApiResponse<T> { success = true, data = default };
     }
-    public static ApiResponse<T> Ok(
-        T? data,
-        string message = ""
-    )
+
+    public static ApiResponse<T> Ok(T? data, string message = "")
     {
         return new ApiResponse<T>
         {
