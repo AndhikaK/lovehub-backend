@@ -26,9 +26,11 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
-    public async Task<IActionResult> Register()
+    public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
-        return Ok(new { Version = "v1", Data = new { register = "register" } });
+        var result = await _authService.registerAsync(request, AccountProvider.Credential);
+
+        return Ok(new { Version = "v1", Data = result });
     }
 
     [HttpPost("forgot-password")]

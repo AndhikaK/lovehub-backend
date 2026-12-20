@@ -1,4 +1,5 @@
 using System;
+using System.Text.Json.Serialization;
 
 namespace lovehub_backend.Features.Users.Entities;
 
@@ -8,7 +9,7 @@ public class AccountEntity
 
     public Guid UserId { get; set; }
 
-    public string Provider { get; set; } = string.Empty;
+    public AccountProvider Provider { get; set; }
 
     public string ProviderAccountId { get; set; } = string.Empty;
 
@@ -17,5 +18,6 @@ public class AccountEntity
     public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
 
     // Navigation property
+    [JsonIgnore]
     public UserEntity User { get; set; } = null!;
 }

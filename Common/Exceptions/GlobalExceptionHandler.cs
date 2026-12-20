@@ -26,6 +26,7 @@ public class GlobalExceptionHandler : IExceptionHandler
         {
             NotFoundException => StatusCodes.Status404NotFound,
             UnauthorizedException => StatusCodes.Status401Unauthorized,
+            ForbiddenException => StatusCodes.Status403Forbidden,
             AppException appException => appException.StatusCode,
             _ => StatusCodes.Status500InternalServerError,
         };

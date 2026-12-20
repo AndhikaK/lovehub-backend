@@ -36,6 +36,8 @@ public class AppDbContext : DbContext
 
             entity.Property(x => x.Provider).HasMaxLength(50).IsRequired();
 
+            entity.Property(x => x.Provider).HasConversion<string>().HasMaxLength(50);
+
             entity.Property(x => x.ProviderAccountId).HasMaxLength(255).IsRequired();
         });
     }
