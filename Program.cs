@@ -1,3 +1,4 @@
+using lovehub_backend.Common.Exceptions;
 using lovehub_backend.Features.Authencation;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
@@ -15,6 +16,10 @@ builder.Services.AddOpenApi();
 // scoped DI
 builder.Services.AddScoped<IAuthService, AuthService>();
 
+// exception
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -25,6 +30,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseExceptionHandler();
 app.UseAuthorization();
 
 app.MapControllers();

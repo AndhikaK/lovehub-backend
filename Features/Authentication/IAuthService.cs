@@ -4,5 +4,5 @@ namespace lovehub_backend.Features.Authencation;
 
 public interface IAuthService
 {
-    Task<bool> loginAsync(string email, string password);
+    Task<string> loginAsync(string email, string password);
 }

@@ -23,4 +23,9 @@ public class ApiResponse<T>
             message = message,
         };
     }
+
+    public static ApiResponse<T> Fail(string message)
+    {
+        return new ApiResponse<T> { success = false, message = message };
+    }
 }
