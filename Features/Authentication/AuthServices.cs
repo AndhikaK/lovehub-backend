@@ -7,7 +7,7 @@ public class AuthService : IAuthService
 {
     public async Task<string> loginAsync(string email, string password)
     {
-        throw new UnauthorizedException("something went wrong");
+        throw new InternalServerException("something went wrong");
         // TODO Find user
 
         // TODO Validate password
