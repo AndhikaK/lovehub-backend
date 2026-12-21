@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using lovehub_backend.Features.Users.Entities;
 using lovehub_backend.Infrastructure.Persistence;
@@ -48,5 +49,12 @@ public class UserRepository : IUserRepository
         );
 
         return account;
+    }
+
+    public async Task<UserEntity?> findUserById(Guid userId)
+    {
+        var user = await _context.Users.FirstOrDefaultAsync(x => x.Id == userId);
+
+        return user;
     }
 }

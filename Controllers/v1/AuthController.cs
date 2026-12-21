@@ -20,9 +20,9 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
-        await _authService.loginAsync(request.email, request.password);
+        var result = await _authService.loginAsync(request.email, request.password);
 
-        var accessToken = "";
+        var accessToken = result.accessToken;
 
         return Ok(ApiResponse<object>.Ok(new { access_token = accessToken }, "login successfull"));
     }

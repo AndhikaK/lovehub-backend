@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using lovehub_backend.Features.Users.Entities;
 
@@ -11,4 +12,6 @@ public interface IUserRepository
         string name,
         string password
     );
+
+    Task<UserEntity?> findUserById(Guid userId);
 }

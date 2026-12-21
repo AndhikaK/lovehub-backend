@@ -10,19 +10,22 @@ public class AuthService : IAuthService
     private readonly IUserRepository _userRepository;
     private readonly PasswordService _passwordService;
     private readonly ILogger<AuthService> _logger;
+    private readonly TokenService _tokenService;
 
     public AuthService(
         IUserRepository userRepository,
         PasswordService passwordService,
-        ILogger<AuthService> logger
+        ILogger<AuthService> logger,
+        TokenService tokenService
     )
     {
         _userRepository = userRepository;
         _passwordService = passwordService;
         _logger = logger;
+        _tokenService = tokenService;
     }
 
-    public async Task loginAsync(string email, string password)
+    public async Task<ILoginAsyncResult> loginAsync(string email, string password)
     {
         var account = await _userRepository.findAccountByProviderId(
             email,
@@ -37,7 +40,12 @@ public class AuthService : IAuthService
             throw new UnauthorizedException("Unauthorized");
         }
 
-        var accessToken = "";
+        var accessToken = _tokenService.GenerateAccessToken(
+            account.UserId,
+            account.ProviderAccountId
+        );
+
+        return new ILoginAsyncResult(accessToken, "Bearer");
     }
 
     public async Task<object> registerAsync(
