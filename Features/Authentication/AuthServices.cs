@@ -1,26 +1,43 @@
 using System.Threading.Tasks;
 using lovehub_backend.Common.Exceptions;
+using lovehub_backend.Common.Security;
+using Microsoft.Extensions.Logging;
 
 namespace lovehub_backend.Features.Authencation;
 
 public class AuthService : IAuthService
 {
     private readonly IUserRepository _userRepository;
+    private readonly PasswordService _passwordService;
+    private readonly ILogger<AuthService> _logger;
 
-    public AuthService(IUserRepository userRepository)
+    public AuthService(
+        IUserRepository userRepository,
+        PasswordService passwordService,
+        ILogger<AuthService> logger
+    )
     {
         _userRepository = userRepository;
+        _passwordService = passwordService;
+        _logger = logger;
     }
 
-    public async Task<string> loginAsync(string email, string password)
+    public async Task loginAsync(string email, string password)
     {
-        // TODO Find user
+        var account = await _userRepository.findAccountByProviderId(
+            email,
+            AccountProvider.Credential
+        ) ?? throw new UnauthorizedException("Unauthorized");
 
-        // TODO Validate password
+        var isPasswordValid = _passwordService.VerifyPassword(account.PasswordHash!, password);
 
-        // TODO Generate access_token
+        if (!isPasswordValid)
+        {
+            _logger.LogInformation("Password not match ${user}", new { id = email });
+            throw new UnauthorizedException("Unauthorized");
+        }
+
         var accessToken = "";
-        return accessToken;
     }
 
     public async Task<object> registerAsync(
@@ -41,10 +58,13 @@ public class AuthService : IAuthService
             }
             else
             {
+                var hashedPassword = _passwordService.HashPassword(payload.password);
+
                 var saveAccount = await _userRepository.createNewUser(
                     provider,
                     payload.email,
-                    payload.name
+                    payload.name,
+                    hashedPassword
                 );
 
                 return saveAccount;

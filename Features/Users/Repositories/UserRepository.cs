@@ -15,7 +15,8 @@ public class UserRepository : IUserRepository
     public async Task<UserEntity> createNewUser(
         AccountProvider provider,
         string ProviderAccountId,
-        string name
+        string name,
+        string password
     )
     {
         var user = new UserEntity { Name = name };
@@ -25,7 +26,7 @@ public class UserRepository : IUserRepository
             {
                 Provider = provider,
                 ProviderAccountId = ProviderAccountId,
-                PasswordHash = "",
+                PasswordHash = password,
             }
         );
 
