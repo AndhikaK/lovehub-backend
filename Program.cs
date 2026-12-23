@@ -1,5 +1,6 @@
 using System;
 using lovehub_backend.Common.Exceptions;
+using lovehub_backend.Common.Extensions;
 using lovehub_backend.Common.Security;
 using lovehub_backend.Features.Authencation;
 using lovehub_backend.Infrastructure.Persistence;
@@ -33,6 +34,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connect
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
+builder.Services.AddJwtAuthentication(builder.Configuration);
 
 var app = builder.Build();
 
@@ -45,6 +47,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseExceptionHandler();
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
