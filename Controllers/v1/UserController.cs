@@ -1,5 +1,6 @@
 using System.Threading.Tasks;
 using lovehub_backend.Common;
+using lovehub_backend.Common.Extensions;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -13,6 +14,7 @@ public class UserController : ControllerBase
     [HttpGet("current-user")]
     public async Task<IActionResult> getCurrentUser()
     {
-        return Ok(ApiResponse<object>.Ok(new { token = "test" }, "login successfull"));
+        var userId = User.GetUserId();
+        return Ok(ApiResponse<object>.Ok(new { userId }, "login successfull"));
     }
 }
