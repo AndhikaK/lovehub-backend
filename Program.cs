@@ -1,8 +1,9 @@
 using System;
-using lovehub_backend.Common.Exceptions;
 using lovehub_backend.Common.Extensions;
 using lovehub_backend.Common.Security;
 using lovehub_backend.Features.Authencation;
+using lovehub_backend.Features.Games;
+using lovehub_backend.Features.Games.Repositories;
 using lovehub_backend.Features.Users;
 using lovehub_backend.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Builder;
@@ -23,7 +24,9 @@ builder.Services.AddOpenApi();
 // scoped DI
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IGameService, GameService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IGameRepository, GameRepository>();
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<TokenService>();
 

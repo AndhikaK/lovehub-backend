@@ -1,3 +1,4 @@
+using lovehub_backend.Features.Games.Entities;
 using lovehub_backend.Features.Users.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,6 +11,8 @@ public class AppDbContext : DbContext
 
     public DbSet<UserEntity> Users => Set<UserEntity>();
     public DbSet<AccountEntity> Accounts => Set<AccountEntity>();
+    public DbSet<GuessMeQuestionsEntity> GuessMeQuestions => Set<GuessMeQuestionsEntity>();
+    public DbSet<GuessMeAnswersEntity> GuessMeAnswers => Set<GuessMeAnswersEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -18,9 +21,7 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<UserEntity>(entity =>
         {
             entity.HasKey(x => x.Id);
-
             entity.Property(x => x.Name).HasMaxLength(100).IsRequired();
-
             entity
                 .HasMany(x => x.Accounts)
                 .WithOne(x => x.User)
@@ -31,14 +32,28 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<AccountEntity>(entity =>
         {
             entity.HasKey(x => x.Id);
-
             entity.HasIndex(x => new { x.Provider, x.ProviderAccountId }).IsUnique();
-
             entity.Property(x => x.Provider).HasMaxLength(50).IsRequired();
-
             entity.Property(x => x.Provider).HasConversion<string>().HasMaxLength(50);
-
             entity.Property(x => x.ProviderAccountId).HasMaxLength(255).IsRequired();
+        });
+
+        modelBuilder.Entity<GuessMeQuestionsEntity>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Question).HasColumnType("text").IsRequired();
+            entity
+                .HasMany(x => x.Answers)
+                .WithOne(x => x.Question)
+                .HasForeignKey(x => x.QuestionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<GuessMeAnswersEntity>(entity =>
+        {
+            entity.HasKey(x => x.Id);
+            entity.Property(x => x.Answer).HasColumnType("text").IsRequired();
+            entity.HasIndex(x => x.QuestionId);
         });
     }
 }

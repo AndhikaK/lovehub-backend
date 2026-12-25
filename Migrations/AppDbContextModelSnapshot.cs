@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261220101534_UpdateAccountProvider";
+    public override string LastMigrationId => "20261225083750_GuessMeQustionsAndAswerUpdateName";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -26,6 +26,41 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
+
+        modelBuilder.Entity("lovehub_backend.Features.Games.Entities.GuessMeAnswersEntity", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Answer")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.Property<Guid>("QuestionId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("QuestionId");
+
+                b.ToTable("GuessMeAnswers");
+            });
+
+        modelBuilder.Entity("lovehub_backend.Features.Games.Entities.GuessMeQuestionsEntity", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Question")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.ToTable("GuessMeQuestions");
+            });
 
         modelBuilder.Entity("lovehub_backend.Features.Users.Entities.AccountEntity", b =>
             {
@@ -81,6 +116,17 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Users");
             });
 
+        modelBuilder.Entity("lovehub_backend.Features.Games.Entities.GuessMeAnswersEntity", b =>
+            {
+                b.HasOne("lovehub_backend.Features.Games.Entities.GuessMeQuestionsEntity", "Question")
+                    .WithMany("Answers")
+                    .HasForeignKey("QuestionId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Question");
+            });
+
         modelBuilder.Entity("lovehub_backend.Features.Users.Entities.AccountEntity", b =>
             {
                 b.HasOne("lovehub_backend.Features.Users.Entities.UserEntity", "User")
@@ -90,6 +136,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("User");
+            });
+
+        modelBuilder.Entity("lovehub_backend.Features.Games.Entities.GuessMeQuestionsEntity", b =>
+            {
+                b.Navigation("Answers");
             });
 
         modelBuilder.Entity("lovehub_backend.Features.Users.Entities.UserEntity", b =>
