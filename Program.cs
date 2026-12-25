@@ -3,6 +3,7 @@ using lovehub_backend.Common.Exceptions;
 using lovehub_backend.Common.Extensions;
 using lovehub_backend.Common.Security;
 using lovehub_backend.Features.Authencation;
+using lovehub_backend.Features.Users;
 using lovehub_backend.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
@@ -21,6 +22,7 @@ builder.Services.AddOpenApi();
 
 // scoped DI
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<PasswordService>();
 builder.Services.AddScoped<TokenService>();

@@ -13,5 +13,11 @@ public interface IUserRepository
         string password
     );
 
-    Task<UserEntity?> findUserById(Guid userId);
+    Task<UserEntity?> findUserById(string userId);
+
+    Task<UserEntity> updateUserById(
+        string userId,
+        UserEntity user,
+        UpdateCurrentUserRequest request
+    );
 }

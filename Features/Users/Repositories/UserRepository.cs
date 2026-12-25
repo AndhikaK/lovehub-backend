@@ -51,9 +51,22 @@ public class UserRepository : IUserRepository
         return account;
     }
 
-    public async Task<UserEntity?> findUserById(Guid userId)
+    public async Task<UserEntity?> findUserById(string userId)
     {
-        var user = await _context.Users.FirstOrDefaultAsync(x => x.Id == userId);
+        var user = await _context.Users.FirstOrDefaultAsync(x => x.Id == Guid.Parse(userId));
+
+        return user;
+    }
+
+    public async Task<UserEntity> updateUserById(
+        string userId,
+        UserEntity user,
+        UpdateCurrentUserRequest request
+    )
+    {
+        user.Name = request.name;
+
+        await _context.SaveChangesAsync();
 
         return user;
     }
