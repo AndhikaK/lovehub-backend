@@ -1,11 +1,11 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using lovehub_backend.Common.Exceptions;
+using lovehub_backend.Common.Response;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
-
-namespace lovehub_backend.Common.Exceptions;
 
 public class GlobalExceptionHandler : IExceptionHandler
 {
@@ -22,24 +22,20 @@ public class GlobalExceptionHandler : IExceptionHandler
         CancellationToken cancellationToken
     )
     {
-        var statusCode = exception switch
+        _logger.LogError(exception, "An exception occurred.");
+
+        var definition = exception switch
         {
-            NotFoundException => StatusCodes.Status404NotFound,
-            UnauthorizedException => StatusCodes.Status401Unauthorized,
-            ForbiddenException => StatusCodes.Status403Forbidden,
-            AppException appException => appException.StatusCode,
-            _ => StatusCodes.Status500InternalServerError,
+            NotFoundException => ApiResponseCodes.ClientError.NotFound,
+            UnauthorizedException => ApiResponseCodes.ClientError.Unauthorized,
+            ForbiddenException => ApiResponseCodes.ClientError.Forbidden,
+            _ => ApiResponseCodes.ServerError.InternalServerError,
         };
 
-        var message =
-            statusCode == StatusCodes.Status500InternalServerError
-                ? "An unexpected error occurred."
-                : exception.Message;
-
-        context.Response.StatusCode = statusCode;
+        context.Response.StatusCode = definition.HttpStatusCode;
 
         await context.Response.WriteAsJsonAsync(
-            ApiResponse<object>.Fail(message),
+            ApiResponse<object>.Create(definition),
             cancellationToken
         );
 

@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using lovehub_backend.Common;
+using lovehub_backend.Common.Response;
 using lovehub_backend.Features.Authencation;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,6 +16,13 @@ public class AuthController : ControllerBase
         _authService = authService;
     }
 
+    protected IActionResult Respond<T>(ResponseDefinition definition, T? data = default)
+    {
+        var response = ApiResponse<T>.Create(definition, data);
+
+        return StatusCode(definition.HttpStatusCode, response);
+    }
+
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
@@ -23,7 +30,10 @@ public class AuthController : ControllerBase
 
         var accessToken = result.accessToken;
 
-        return Ok(ApiResponse<object>.Ok(new { access_token = accessToken }, "login successfull"));
+        return Respond(
+            ApiResponseCodes.Success.Successful,
+            new { accessToken = result.accessToken }
+        );
     }
 
     [HttpPost("register")]
@@ -31,7 +41,7 @@ public class AuthController : ControllerBase
     {
         var result = await _authService.registerAsync(request, AccountProvider.Credential);
 
-        return Ok(new { Version = "v1", Data = result });
+        return Respond(ApiResponseCodes.Success.Created, result);
     }
 
     [HttpPost("forgot-password")]
