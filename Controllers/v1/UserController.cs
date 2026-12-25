@@ -2,6 +2,7 @@ using System.Threading.Tasks;
 using lovehub_backend.Common.Extensions;
 using lovehub_backend.Common.Response;
 using lovehub_backend.Features.Users;
+using lovehub_backend.Features.Users.Dtos;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -42,5 +43,16 @@ public class UserController : ControllerBase
         var result = await _userService.updateCurrentUser(userId, request);
 
         return Respond(ApiResponseCodes.Success.Successful, result);
+    }
+
+    [Authorize]
+    [HttpPost("connect-partner")]
+    public async Task<IActionResult> connectPartner([FromBody] ConnectPartnerRequest request)
+    {
+        var userId = User.GetUserId();
+
+        await _userService.connectPartner(userId, request);
+
+        return Respond(ApiResponseCodes.Success.Successful, new { });
     }
 }

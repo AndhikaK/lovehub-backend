@@ -1,7 +1,9 @@
 using System;
 using System.Threading.Tasks;
+using lovehub_backend.Features.Users.Dtos;
 using lovehub_backend.Features.Users.Entities;
 using lovehub_backend.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.EntityFrameworkCore;
 
 public class UserRepository : IUserRepository
@@ -56,6 +58,42 @@ public class UserRepository : IUserRepository
         var user = await _context.Users.FirstOrDefaultAsync(x => x.Id == Guid.Parse(userId));
 
         return user;
+    }
+
+    public async Task<UserEntity?> findUserByInvitationCode(string invitationCode)
+    {
+        var partner = await _context.Users.FirstOrDefaultAsync(x =>
+            x.InvitationCode == invitationCode
+        );
+
+        if (partner is null)
+            return null;
+
+        var relationship = await _context.Relationships.FirstOrDefaultAsync(x =>
+            x.PartnerId == partner.Id || x.UserId == partner.Id
+        );
+
+        if (relationship is not null)
+            return null;
+
+        return partner;
+    }
+
+    public async Task manageRelationship(bool isAdding, string userId, string partnerId)
+    {
+        if (isAdding)
+        {
+            RelationshipEntity relation = new RelationshipEntity
+            {
+                UserId = Guid.Parse(userId),
+                PartnerId = Guid.Parse(partnerId),
+                Type = RelationshipType.Casual,
+            };
+            _context.Relationships.Add(relation);
+
+            await _context.SaveChangesAsync();
+        }
+        else { }
     }
 
     public async Task<UserEntity> updateUserById(

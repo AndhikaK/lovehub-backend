@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261225083750_GuessMeQustionsAndAswerUpdateName";
+    public override string LastMigrationId => "20261225105908_RelationshipEntity";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -97,6 +97,38 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("Accounts");
             });
 
+        modelBuilder.Entity("lovehub_backend.Features.Users.Entities.RelationshipEntity", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTimeOffset>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid>("PartnerId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Type")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .HasColumnType("character varying(30)");
+
+                b.Property<DateTimeOffset?>("UpdatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("PartnerId");
+
+                b.HasIndex("UserId");
+
+                b.ToTable("relationships");
+            });
+
         modelBuilder.Entity("lovehub_backend.Features.Users.Entities.UserEntity", b =>
             {
                 b.Property<Guid>("Id")
@@ -106,12 +138,19 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTimeOffset>("CreatedAt")
                     .HasColumnType("timestamp with time zone");
 
+                b.Property<string>("InvitationCode")
+                    .HasMaxLength(8)
+                    .HasColumnType("character varying(8)");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
                     .HasColumnType("character varying(100)");
 
                 b.HasKey("Id");
+
+                b.HasIndex("InvitationCode")
+                    .IsUnique();
 
                 b.ToTable("Users");
             });
@@ -134,6 +173,25 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasForeignKey("UserId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("lovehub_backend.Features.Users.Entities.RelationshipEntity", b =>
+            {
+                b.HasOne("lovehub_backend.Features.Users.Entities.UserEntity", "Partner")
+                    .WithMany()
+                    .HasForeignKey("PartnerId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.HasOne("lovehub_backend.Features.Users.Entities.UserEntity", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired();
+
+                b.Navigation("Partner");
 
                 b.Navigation("User");
             });

@@ -11,6 +11,7 @@ public class AppDbContext : DbContext
 
     public DbSet<UserEntity> Users => Set<UserEntity>();
     public DbSet<AccountEntity> Accounts => Set<AccountEntity>();
+    public DbSet<RelationshipEntity> Relationships => Set<RelationshipEntity>();
     public DbSet<GuessMeQuestionsEntity> GuessMeQuestions => Set<GuessMeQuestionsEntity>();
     public DbSet<GuessMeAnswersEntity> GuessMeAnswers => Set<GuessMeAnswersEntity>();
 
@@ -22,6 +23,8 @@ public class AppDbContext : DbContext
         {
             entity.HasKey(x => x.Id);
             entity.Property(x => x.Name).HasMaxLength(100).IsRequired();
+            entity.Property(x => x.InvitationCode).HasMaxLength(8).IsRequired(false);
+            entity.HasIndex(x => x.InvitationCode).IsUnique();
             entity
                 .HasMany(x => x.Accounts)
                 .WithOne(x => x.User)
@@ -36,6 +39,27 @@ public class AppDbContext : DbContext
             entity.Property(x => x.Provider).HasMaxLength(50).IsRequired();
             entity.Property(x => x.Provider).HasConversion<string>().HasMaxLength(50);
             entity.Property(x => x.ProviderAccountId).HasMaxLength(255).IsRequired();
+        });
+
+        modelBuilder.Entity<RelationshipEntity>(entity =>
+        {
+            entity.ToTable("relationships");
+
+            entity.HasKey(r => r.Id);
+
+            entity
+                .HasOne(r => r.User)
+                .WithMany()
+                .HasForeignKey(r => r.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity
+                .HasOne(r => r.Partner)
+                .WithMany()
+                .HasForeignKey(r => r.PartnerId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.Property(r => r.Type).HasConversion<string>().HasMaxLength(30);
         });
 
         modelBuilder.Entity<GuessMeQuestionsEntity>(entity =>
