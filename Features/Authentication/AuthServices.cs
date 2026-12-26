@@ -25,7 +25,7 @@ public class AuthService : IAuthService
         _tokenService = tokenService;
     }
 
-    public async Task<ILoginAsyncResult> loginAsync(string email, string password)
+    public async Task<ILoginAsyncResult> LoginAsync(string email, string password)
     {
         var account = await _userRepository.findAccountByProviderId(
             email,
@@ -48,7 +48,7 @@ public class AuthService : IAuthService
         return new ILoginAsyncResult(accessToken, "Bearer");
     }
 
-    public async Task<object> registerAsync(
+    public async Task<object> RegisterAsync(
         RegisterRequest payload,
         AccountProvider provider = AccountProvider.Credential
     )

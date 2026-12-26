@@ -7,7 +7,7 @@ namespace lovehub_backend.Features.Users;
 
 public interface IUserService
 {
-    Task<UserEntity> updateCurrentUser(string userId, UpdateCurrentUserRequest payload);
+    Task<UserEntity> UpdateCurrentUser(string userId, UpdateCurrentUserRequest payload);
 
-    Task<UserEntity> connectPartner(string userId, ConnectPartnerRequest payload);
+    Task<UserEntity> ConnectPartner(string userId, ConnectPartnerRequest payload);
 }

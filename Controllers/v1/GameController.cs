@@ -25,7 +25,7 @@ class GameController : ControllerBase
         return StatusCode(definition.HttpStatusCode, response);
     }
 
-    public async Task<IActionResult> startGame()
+    public async Task<IActionResult> StartGame()
     {
         // TODO select game
 

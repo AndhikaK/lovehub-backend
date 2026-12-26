@@ -13,7 +13,7 @@ public class UserService : IUserService
         _userRepository = userRepository;
     }
 
-    public async Task<UserEntity> updateCurrentUser(string userId, UpdateCurrentUserRequest payload)
+    public async Task<UserEntity> UpdateCurrentUser(string userId, UpdateCurrentUserRequest payload)
     {
         UserEntity? user = await _userRepository.findUserById(userId);
 
@@ -27,7 +27,7 @@ public class UserService : IUserService
         return user;
     }
 
-    public async Task<UserEntity> connectPartner(string userId, ConnectPartnerRequest payload)
+    public async Task<UserEntity> ConnectPartner(string userId, ConnectPartnerRequest payload)
     {
         UserEntity? user = await _userRepository.findUserById(userId);
 

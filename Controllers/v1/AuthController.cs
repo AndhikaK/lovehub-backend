@@ -26,7 +26,7 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
-        var result = await _authService.loginAsync(request.email, request.password);
+        var result = await _authService.LoginAsync(request.email, request.password);
 
         var accessToken = result.accessToken;
 
@@ -39,7 +39,7 @@ public class AuthController : ControllerBase
     [HttpPost("register")]
     public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
-        var result = await _authService.registerAsync(request, AccountProvider.Credential);
+        var result = await _authService.RegisterAsync(request, AccountProvider.Credential);
 
         return Respond(ApiResponseCodes.Success.Created, result);
     }

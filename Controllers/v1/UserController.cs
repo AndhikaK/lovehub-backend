@@ -28,7 +28,7 @@ public class UserController : ControllerBase
 
     [Authorize]
     [HttpGet("current-user")]
-    public async Task<IActionResult> getCurrentUser()
+    public async Task<IActionResult> GetCurrentUser()
     {
         var userId = User.GetUserId();
         return Respond(ApiResponseCodes.Success.Successful, new { userId = userId });
@@ -36,22 +36,22 @@ public class UserController : ControllerBase
 
     [Authorize]
     [HttpPut("current-user")]
-    public async Task<IActionResult> updateCurrentUser([FromBody] UpdateCurrentUserRequest request)
+    public async Task<IActionResult> UpdateCurrentUser([FromBody] UpdateCurrentUserRequest request)
     {
         var userId = User.GetUserId();
 
-        var result = await _userService.updateCurrentUser(userId, request);
+        var result = await _userService.UpdateCurrentUser(userId, request);
 
         return Respond(ApiResponseCodes.Success.Successful, result);
     }
 
     [Authorize]
     [HttpPost("connect-partner")]
-    public async Task<IActionResult> connectPartner([FromBody] ConnectPartnerRequest request)
+    public async Task<IActionResult> ConnectPartner([FromBody] ConnectPartnerRequest request)
     {
         var userId = User.GetUserId();
 
-        await _userService.connectPartner(userId, request);
+        await _userService.ConnectPartner(userId, request);
 
         return Respond(ApiResponseCodes.Success.Successful, new { });
     }

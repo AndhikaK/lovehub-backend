@@ -6,7 +6,7 @@ public record ILoginAsyncResult(string accessToken, string tokenType);
 
 public interface IAuthService
 {
-    Task<ILoginAsyncResult> loginAsync(string email, string password);
+    Task<ILoginAsyncResult> LoginAsync(string email, string password);
 
-    Task<object> registerAsync(RegisterRequest payload, AccountProvider provider);
+    Task<object> RegisterAsync(RegisterRequest payload, AccountProvider provider);
 }
